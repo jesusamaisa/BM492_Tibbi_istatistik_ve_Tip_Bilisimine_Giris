@@ -1,0 +1,5 @@
+﻿model_1,model_2,medyan_fark,W,p,kazanan_hasta,p_holm
+CNN topluluğu (2D + 1D),SVM (RBF) – normalize,0.005737744015626212,13.0,0.16015625,7,0.640625
+2D-CNN (spektrogram görüntüsü),SVM (RBF) – normalize,0.005658861531946113,19.0,0.431640625,7,1.0
+1D-CNN (ham EEG),SVM (RBF) – normalize,0.002307267037768179,21.0,0.556640625,7,1.0
+2D-CNN (spektrogram görüntüsü),1D-CNN (ham EEG),0.0008838828020599765,22.0,0.625,6,1.0

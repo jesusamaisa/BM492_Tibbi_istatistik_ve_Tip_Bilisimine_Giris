@@ -1,0 +1,10 @@
+__pycache__/
+*.pyc
+node_modules/
+.claude/
+~$*
+*.tmp
+# Ham EEG verisi ve önbellek depoya konmaz
+epilepsi_veri/
+onbellek/
+*.edf

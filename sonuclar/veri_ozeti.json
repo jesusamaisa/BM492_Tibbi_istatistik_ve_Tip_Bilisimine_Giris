@@ -1,0 +1,16 @@
+{
+  "dosyalar": 52,
+  "toplam_epok": 44910,
+  "duz_sinyal_dislanan": 1,
+  "gecis_dislanan": 87,
+  "analize_giren_epok": 44822,
+  "faz_sayilari": {
+    "interiktal": 27889,
+    "ara": 7602,
+    "preiktal": 4137,
+    "postiktal": 4136,
+    "iktal": 1058
+  },
+  "nobet_sayisi": 55,
+  "kayit_suresi_saat": 49.9
+}

@@ -1,0 +1,86 @@
+Epok: 21247 iktal: 565
+{
+ "n_epok": 21247,
+ "n_iktal": 565,
+ "orneklem_prevalansi": 0.026591989457335152,
+ "nobet_yuku_tum": 0.004686739616377944,
+ "eslesmis_nobet_n": 24,
+ "anova_logLL": {
+  "F": 715.9086020693896,
+  "p": 0.0,
+  "sd1": 3,
+  "sd2": 17892,
+  "eta2": 0.1071734127990323,
+  "levene_W": 3.84290643208876,
+  "levene_p": 0.009199362115299986,
+  "welch_F": 692.6731470469786,
+  "welch_p": 2.3691184039171848e-306,
+  "grup_ort": {
+   "interiktal": 0.6195643667949746,
+   "preiktal": 0.6847006500750933,
+   "iktal": 1.1165834364160214,
+   "postiktal": 0.6895240565819418
+  },
+  "grup_ss": {
+   "interiktal": 0.25768863383295554,
+   "preiktal": 0.2463210024682788,
+   "iktal": 0.2608476378804402,
+   "postiktal": 0.24988316833593752
+  },
+  "grup_n": {
+   "interiktal": 13765,
+   "preiktal": 1783,
+   "iktal": 565,
+   "postiktal": 1783
+  }
+ },
+ "friedman_LL": {
+  "chi2": 41.650000000000034,
+  "p": 4.7603650094998896e-09,
+  "n": 24,
+  "kendall_W": 0.5784722222222227
+ },
+ "lojistik": {
+  "n": 21247,
+  "log_olabilirlik": -1133.8507222679148,
+  "null_ll": -2606.757344878657,
+  "LR_ki2": 2945.8132452214845,
+  "LR_sd": 5,
+  "LR_p": 0.0,
+  "mcfadden_R2": 0.5650340356782634,
+  "AIC": 2279.7014445358295,
+  "HL": 15.82420239848162,
+  "HL_sd": 8,
+  "HL_p": 0.0449665558690361,
+  "auc_orneklem_ici": {
+   "auc": 0.9634117307769656,
+   "se": 0.0034207720175631305,
+   "ga_alt": 0.9560832724363612,
+   "ga_ust": 0.969556217123192,
+   "p_auc_0.5": 0.0
+  }
+ }
+}
+               oznitelik                 yon    AUC  GA_alt  GA_ust  youden_kesim  duyarlilik  ozgulluk
+0    log10 Güç (varyans)   ↑ (iktalde artar)  0.966   0.959   0.971         3.631       0.915     0.897
+1    Çizgi uzunluğu (LL)   ↑ (iktalde artar)  0.905   0.897   0.913         5.540       0.970     0.711
+2    Basıklık (kurtosis)  ↓ (iktalde azalır)  0.649   0.624   0.672         0.215       0.421     0.786
+3          Göreli α gücü  ↓ (iktalde azalır)  0.636   0.606   0.665         0.020       0.398     0.934
+4       Spektral entropi  ↓ (iktalde azalır)  0.610   0.580   0.639         0.553       0.421     0.837
+5          Göreli δ gücü   ↑ (iktalde artar)  0.605   0.572   0.636         0.818       0.377     0.911
+6     Hjorth karmaşıklık   ↑ (iktalde artar)  0.599   0.568   0.629         3.920       0.423     0.847
+7          Göreli β gücü  ↓ (iktalde azalır)  0.574   0.549   0.599         0.038       0.519     0.630
+8    Hjorth hareketlilik  ↓ (iktalde azalır)  0.564   0.538   0.589         0.135       0.464     0.683
+9          Göreli θ gücü  ↓ (iktalde azalır)  0.533   0.503   0.562         0.102       0.313     0.849
+10         Göreli γ gücü  ↓ (iktalde azalır)  0.511   0.491   0.532         0.023       0.765     0.338
+11  Çarpıklık (skewness)  ↓ (iktalde azalır)  0.508   0.487   0.530         0.381       0.950     0.122
+               degisken         kod      B     SH  Wald_z      p      OR  OR_GA_alt  OR_GA_ust    VIF
+0                 Sabit       const -7.833  0.198 -39.539  0.000   0.000      0.000      0.001    NaN
+1   log10 Güç (varyans)     log_guc  3.725  0.120  31.061  0.000  41.471     32.784     52.460  1.130
+2         Göreli θ gücü    rel_teta  0.363  0.054   6.759  0.000   1.438      1.294      1.597  1.192
+3    Hjorth karmaşıklık  hjorth_kar  0.371  0.053   7.009  0.000   1.450      1.307      1.608  1.257
+4   Basıklık (kurtosis)    basiklik -0.719  0.113  -6.374  0.000   0.487      0.391      0.608  1.272
+5  Çarpıklık (skewness)   carpiklik  0.308  0.104   2.955  0.003   1.361      1.109      1.670  1.252
+               kesim duyarlilik  ozgulluk       pkd       nkd  dogruluk        pbo       nbo         dor     kappa
+youden       3.63077   0.915044  0.897302  0.195759   0.99742  0.897774   8.910049  0.094679   94.107874  0.291479
+ozgulluk99  4.029703   0.557522  0.990136  0.606936  0.987939  0.978632  56.522905  0.446886  126.481765  0.570238

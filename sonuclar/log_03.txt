@@ -1,0 +1,49 @@
+Tek eşik (log güç) | Ham                      AUC=0.966 Se=0.894 Sp=0.893 PKD=0.186 olay=23/24 YA/24s=334.2  (0 sn)
+Lojistik regresyon | Ham                      AUC=0.917 Se=0.873 Sp=0.817 PKD=0.115 olay=23/24 YA/24s=665.3  (0 sn)
+Rastgele orman | Ham                          AUC=0.892 Se=0.897 Sp=0.747 PKD=0.088 olay=24/24 YA/24s=542.0  (21 sn)
+SVM (RBF) | Ham                               AUC=0.891 Se=0.789 Sp=0.794 PKD=0.095 olay=24/24 YA/24s=720.6  (23 sn)
+YSA (MLP) | Ham                               AUC=0.892 Se=0.805 Sp=0.754 PKD=0.082 olay=24/24 YA/24s=273.6  (24 sn)
+Tek eşik (log güç) | Hasta-içi normalize      AUC=0.969 Se=0.901 Sp=0.928 PKD=0.254 olay=24/24 YA/24s=258.0  (24 sn)
+Lojistik regresyon | Hasta-içi normalize      AUC=0.943 Se=0.887 Sp=0.932 PKD=0.262 olay=24/24 YA/24s=262.1  (25 sn)
+Rastgele orman | Hasta-içi normalize          AUC=0.926 Se=0.823 Sp=0.875 PKD=0.153 olay=24/24 YA/24s=321.7  (46 sn)
+SVM (RBF) | Hasta-içi normalize               AUC=0.917 Se=0.708 Sp=0.871 PKD=0.131 olay=24/24 YA/24s=334.2  (48 sn)
+YSA (MLP) | Hasta-içi normalize               AUC=0.855 Se=0.604 Sp=0.919 PKD=0.170 olay=24/24 YA/24s=303.9  (50 sn)
+                                    anahtar  AUC_havuz  AUC_hasta_ort  AUC_hasta_min  duyarlilik  ozgulluk    pkd     f1  dengeli_dogruluk  kappa  olay_duyarliligi  medyan_gecikme_sn  yanlis_alarm_24s
+0                  Tek eşik (log güç) | Ham      0.966          0.975          0.949       0.894     0.893  0.186  0.308             0.893  0.276             0.958               12.0           334.204
+1                  Lojistik regresyon | Ham      0.917          0.969          0.922       0.873     0.817  0.115  0.203             0.845  0.164             0.958               12.0           665.274
+2                      Rastgele orman | Ham      0.892          0.887          0.825       0.897     0.747  0.088  0.161             0.822  0.118             1.000               11.5           542.037
+3                           SVM (RBF) | Ham      0.891          0.885          0.797       0.789     0.794  0.095  0.169             0.792  0.128             1.000               10.0           720.627
+4                           YSA (MLP) | Ham      0.892          0.943          0.886       0.805     0.754  0.082  0.149             0.780  0.106             1.000               18.5           273.629
+5  Tek eşik (log güç) | Hasta-içi normalize      0.969          0.975          0.949       0.901     0.928  0.254  0.397             0.914  0.370             1.000               11.5           257.963
+6  Lojistik regresyon | Hasta-içi normalize      0.943          0.972          0.941       0.887     0.932  0.262  0.404             0.909  0.379             1.000               10.0           262.141
+7      Rastgele orman | Hasta-içi normalize      0.926          0.967          0.939       0.823     0.875  0.153  0.258             0.849  0.223             1.000                9.5           321.671
+8           SVM (RBF) | Hasta-içi normalize      0.917          0.949          0.905       0.708     0.871  0.131  0.220             0.790  0.184             1.000                9.0           334.204
+9           YSA (MLP) | Hasta-içi normalize      0.855          0.881          0.753       0.604     0.919  0.170  0.265             0.761  0.233             1.000               10.5           303.916
+EN İYİ: Tek eşik (log güç) | Hasta-içi normalize
+                                    model_1                                   model_2  mcnemar_b  mcnemar_c  mcnemar_ki2  mcnemar_p   auc_1   auc_2  delong_z  delong_p  mcnemar_p_holm  delong_p_holm
+0  Tek eşik (log güç) | Hasta-içi normalize                  Tek eşik (log güç) | Ham       1450        725     241.0005     0.0000  0.9686  0.9655    1.1727    0.2409          0.0000         0.2409
+1  Tek eşik (log güç) | Hasta-içi normalize                  Lojistik regresyon | Ham       3037        723    1422.8641     0.0000  0.9686  0.9171   11.0717    0.0000          0.0000         0.0000
+2  Tek eşik (log güç) | Hasta-içi normalize                      Rastgele orman | Ham       4563        831    2580.7121     0.0000  0.9686  0.8919   13.9065    0.0000          0.0000         0.0000
+3  Tek eşik (log güç) | Hasta-içi normalize                           SVM (RBF) | Ham       3522        687    1908.1863     0.0000  0.9686  0.8915   10.7728    0.0000          0.0000         0.0000
+4  Tek eşik (log güç) | Hasta-içi normalize                           YSA (MLP) | Ham       4709       1064    2300.1448     0.0000  0.9686  0.8920   10.0064    0.0000          0.0000         0.0000
+5  Tek eşik (log güç) | Hasta-içi normalize  Lojistik regresyon | Hasta-içi normalize        335        408       6.9771     0.0083  0.9686  0.9426    6.5535    0.0000          0.0083         0.0000
+6  Tek eşik (log güç) | Hasta-içi normalize      Rastgele orman | Hasta-içi normalize       1302        175     858.4130     0.0000  0.9686  0.9262   12.4962    0.0000          0.0000         0.0000
+7  Tek eşik (log güç) | Hasta-içi normalize           SVM (RBF) | Hasta-içi normalize       1658        377     805.1106     0.0000  0.9686  0.9174    9.8990    0.0000          0.0000         0.0000
+8  Tek eşik (log güç) | Hasta-içi normalize           YSA (MLP) | Hasta-içi normalize        869        525      84.3967     0.0000  0.9686  0.8552   14.5502    0.0000          0.0000         0.0000
+   hasta    AUC  duyarlilik  ozgulluk    pkd  nobet  tespit  medyan_gecikme_sn  yanlis_alarm_saat   esik
+0  chb01  0.991       0.972     0.902  0.154      7       7                9.0             19.792  1.048
+1  chb03  0.972       0.969     0.918  0.154      7       7               11.0              9.154  1.179
+2  chb05  0.989       0.941     0.948  0.361      5       5               11.0              8.882  1.134
+3  chb08  0.949       0.814     0.957  0.501      5       5               14.0              2.532  1.198
+log_guc         0.404
+ll              0.213
+rel_alfa        0.078
+rel_gama        0.078
+rel_beta        0.050
+rel_delta       0.032
+hjorth_mob      0.030
+hjorth_kar      0.030
+rel_teta        0.025
+basiklik        0.025
+spek_entropi    0.024
+carpiklik       0.009

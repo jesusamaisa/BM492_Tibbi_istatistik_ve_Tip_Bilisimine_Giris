@@ -1,0 +1,138 @@
+{
+ "hasta_sayisi": 10,
+ "model_sayisi": 8,
+ "referans_model": "SVM (RBF) – normalize",
+ "en_iyi_derin": "1D-CNN (ham EEG)",
+ "friedman": {
+  "ki2": 18.366666666666674,
+  "sd": 7,
+  "p": 0.010420777067425786,
+  "kendall_w": 0.2623809523809525
+ },
+ "ortalama_sira": {
+  "CNN topluluğu (2D + 1D)": 2.7,
+  "2D-CNN (spektrogram görüntüsü)": 3.3,
+  "1D-CNN (ham EEG)": 3.7,
+  "SVM (RBF) – normalize": 4.4,
+  "YSA (MLP) – normalize": 4.5,
+  "Rastgele orman – normalize": 5.2,
+  "Lojistik regresyon – normalize": 5.9,
+  "Tek eşik (log güç) – normalize": 6.3
+ },
+ "wilcoxon": [
+  {
+   "model_1": "CNN topluluğu (2D + 1D)",
+   "model_2": "SVM (RBF) – normalize",
+   "medyan_fark": 0.005737744015626212,
+   "W": 13.0,
+   "p": 0.16015625,
+   "kazanan_hasta": 7,
+   "p_holm": 0.640625
+  },
+  {
+   "model_1": "2D-CNN (spektrogram görüntüsü)",
+   "model_2": "SVM (RBF) – normalize",
+   "medyan_fark": 0.005658861531946113,
+   "W": 19.0,
+   "p": 0.431640625,
+   "kazanan_hasta": 7,
+   "p_holm": 1.0
+  },
+  {
+   "model_1": "1D-CNN (ham EEG)",
+   "model_2": "SVM (RBF) – normalize",
+   "medyan_fark": 0.002307267037768179,
+   "W": 21.0,
+   "p": 0.556640625,
+   "kazanan_hasta": 7,
+   "p_holm": 1.0
+  },
+  {
+   "model_1": "2D-CNN (spektrogram görüntüsü)",
+   "model_2": "1D-CNN (ham EEG)",
+   "medyan_fark": 0.0008838828020599765,
+   "W": 22.0,
+   "p": 0.625,
+   "kazanan_hasta": 6,
+   "p_holm": 1.0
+  }
+ ],
+ "parametre": {
+  "spektro2d": 85682,
+  "ham1d": 59026
+ },
+ "epok": 15,
+ "cihaz": "NVIDIA GeForce RTX 4050 Laptop GPU",
+ "toplam_egitim_sn": 1361.273879289627,
+ "kat_basina_sure_sn": {
+  "spektro2d": 95.77538740634918,
+  "ham1d": 39.03322870731354
+ },
+ "medyan_en_iyi_epok": {
+  "spektro2d": 8.5,
+  "ham1d": 6.5
+ },
+ "veri": {
+  "n_epok": 44822,
+  "n_iktal": 1058,
+  "spektro_boyut": [
+   44822,
+   18,
+   40,
+   13
+  ],
+  "ham_boyut": [
+   44822,
+   18,
+   512
+  ],
+  "stft": {
+   "pencere_sn": 1.0,
+   "adim_sn": 0.25,
+   "frek_hz": [
+    1,
+    40
+   ]
+  },
+  "ham_fs": 128,
+  "sure_sn": 165.0
+ },
+ "esikler": {
+  "2D-CNN (spektrogram görüntüsü)": {
+   "chb01": 0.91845703125,
+   "chb02": 0.474365234375,
+   "chb03": 0.44482421875,
+   "chb05": 0.0273284912109375,
+   "chb08": 0.0843505859375,
+   "chb11": 0.28076171875,
+   "chb14": 0.05419921875,
+   "chb18": 0.0030879974365234375,
+   "chb20": 0.2001953125,
+   "chb22": 0.72119140625
+  },
+  "1D-CNN (ham EEG)": {
+   "chb01": 0.039642333984375,
+   "chb02": 0.7900390625,
+   "chb03": 0.056549072265625,
+   "chb05": 0.0330810546875,
+   "chb08": 0.9501953125,
+   "chb11": 0.005062103271484375,
+   "chb14": 0.904296875,
+   "chb18": 0.0028781890869140625,
+   "chb20": 0.8505859375,
+   "chb22": 0.794921875
+  },
+  "CNN topluluğu (2D + 1D)": {
+   "chb01": 0.4790496826171875,
+   "chb02": 0.393646240234375,
+   "chb03": 0.2576904296875,
+   "chb05": 0.0318450927734375,
+   "chb08": 0.5121002197265625,
+   "chb11": 0.1436004638671875,
+   "chb14": 0.57684326171875,
+   "chb18": 0.0029611587524414062,
+   "chb20": 0.581298828125,
+   "chb22": 0.7861328125
+  }
+ }
+}

@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>EEG Nöbet Tespiti · Canlı Panel</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23161a33'/%3E%3Cpolyline points='6,34 18,34 23,22 29,46 34,30 40,34 58,34' fill='none' stroke='%23eb6834' stroke-width='5' stroke-linejoin='round' stroke-linecap='round'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="/static/stil.css">
+  <script src="/static/vendor/chart.umd.js"></script>
+</head>
+<body>
+<header class="ust">
+  <div class="marka">
+    <svg class="logo" viewBox="0 0 64 32" aria-hidden="true">
+      <polyline points="0,16 10,16 14,10 18,22 22,16 30,16 33,4 37,28 41,8 44,24 47,16 64,16"
+                fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+    </svg>
+    <div>
+      <h1>EEG ile Epileptik Nöbet Tespiti</h1>
+      <p>BM 492 · Tıbbi İstatistik ve Tıp Bilişimine Giriş · Canlı eğitim ve karar destek paneli</p>
+    </div>
+  </div>
+  <div class="ust-sag">
+    <span id="cihaz" class="rozet rozet-cihaz" title="Hesaplama cihazı">…</span>
+    <span id="durum" class="rozet durum-hazir">Hazır</span>
+    <button id="tema" class="ikon-dugme" title="Açık/koyu tema" aria-label="Tema değiştir">◐</button>
+  </div>
+</header>
+
+<nav class="sekmeler" role="tablist">
+  <button class="sekme-dugme aktif" data-sekme="canli" role="tab">Canlı Eğitim</button>
+  <button class="sekme-dugme" data-sekme="goruntu" role="tab">Görüntü İşleme</button>
+  <button class="sekme-dugme" data-sekme="veri" role="tab">Veri Seti</button>
+  <button class="sekme-dugme" data-sekme="sonuc" role="tab">LOPO Sonuçları</button>
+</nav>
+
+<main>
+  <!-- ===================== CANLI EĞİTİM ===================== -->
+  <section id="s-canli" class="sekme aktif">
+    <aside class="kart kontrol">
+      <h2>Deney ayarları</h2>
+      <label>Model
+        <select id="f-model"></select>
+      </label>
+      <label>Test hastası <small>(eğitimde hiç görülmez)</small>
+        <select id="f-test"></select>
+      </label>
+      <div class="bolme" id="bolme"></div>
+      <label>Epok sayısı <output id="o-epok">12</output>
+        <input id="f-epok" type="range" min="3" max="30" value="12">
+      </label>
+      <div class="iki-sutun">
+        <label>Öğrenme oranı
+          <select id="f-lr">
+            <option value="0.001">0,001</option>
+            <option value="0.002" selected>0,002</option>
+            <option value="0.005">0,005</option>
+          </select>
+        </label>
+        <label>Nöbet-dışı : nöbet
+          <select id="f-oran">
+            <option value="3">3 : 1</option>
+            <option value="5" selected>5 : 1</option>
+            <option value="10">10 : 1</option>
+          </select>
+        </label>
+      </div>
+      <label class="onay"><input id="f-artirma" type="checkbox" checked> Veri artırma (SpecAugment, kanal düşürme)</label>
+      <div class="dugmeler">
+        <button id="b-basla" class="dugme birincil">Eğitimi başlat</button>
+        <button id="b-dur" class="dugme" disabled>Durdur</button>
+      </div>
+      <p class="not">Her epokta tüm nöbet epokları + seçilen oranda rastgele nöbet-dışı epok kullanılır.
+        Model seçimi ve karar eşiği (Youden J) yalnızca <b>doğrulama hastasından</b> belirlenir;
+        test hastası yalnızca izlenir → veri sızıntısı yok.</p>
+    </aside>
+
+    <div class="icerik">
+      <div class="kpi-satir">
+        <div class="kpi"><span>Epok</span><b id="k-epok">–</b></div>
+        <div class="kpi"><span>Eğitim kaybı</span><b id="k-kayip">–</b></div>
+        <div class="kpi"><span>Doğrulama AUC</span><b id="k-val">–</b></div>
+        <div class="kpi vurgu"><span>Test AUC</span><b id="k-test">–</b></div>
+        <div class="kpi"><span>Duyarlılık / Özgüllük</span><b id="k-sesp">–</b></div>
+        <div class="kpi"><span>Süre</span><b id="k-sure">–</b></div>
+      </div>
+      <div class="ilerleme"><div id="ilerleme-cubuk"></div><span id="ilerleme-metin">Eğitim bekleniyor</span></div>
+
+      <div class="izgara-2">
+        <div class="kart"><h3>Öğrenme eğrileri <small>(BCE kaybı)</small></h3><div class="grafik"><canvas id="g-kayip"></canvas></div></div>
+        <div class="kart"><h3>Ayırt edicilik <small>(AUC, epok bazında)</small></h3><div class="grafik"><canvas id="g-auc"></canvas></div></div>
+      </div>
+
+      <div class="izgara-3">
+        <div class="kart"><h3>ROC eğrisi <small>(test hastası)</small></h3><div class="grafik kare"><canvas id="g-roc"></canvas></div></div>
+        <div class="kart">
+          <h3>2×2 tanı testi tablosu <small id="esik-metin"></small></h3>
+          <table class="dortlu">
+            <thead><tr><th></th><th>Uzman: Nöbet</th><th>Uzman: Nöbet-dışı</th></tr></thead>
+            <tbody>
+              <tr><th>Test +</th><td class="gp"><b id="m-a">–</b><small>a · GP</small></td><td class="yp"><b id="m-b">–</b><small>b · YP</small></td></tr>
+              <tr><th>Test −</th><td class="yn"><b id="m-c">–</b><small>c · YN</small></td><td class="gn"><b id="m-d">–</b><small>d · GN</small></td></tr>
+            </tbody>
+          </table>
+          <p class="not" id="olay-ozet">Olay düzeyi sonuçlar eğitim bitince gösterilir.</p>
+        </div>
+        <div class="kart">
+          <h3>Tanı testi ölçütleri <small>(%95 GA, Wilson / log)</small></h3>
+          <table class="olcutler" id="olcutler"><tbody></tbody></table>
+        </div>
+      </div>
+
+      <div class="kart">
+        <div class="kart-baslik">
+          <h3>Test hastasının zaman çizelgesi <small>(nöbet olasılığı; turuncu alan = uzman işaretli nöbet, üçgen = alarm)</small></h3>
+          <select id="f-dosya" disabled><option>—</option></select>
+        </div>
+        <div class="grafik genis"><canvas id="g-zaman"></canvas></div>
+      </div>
+
+      <div class="izgara-2">
+        <div class="kart">
+          <h3>Grad-CAM açıklamaları <small>(model nereye baktı?)</small></h3>
+          <div id="gradcam" class="galeri"><p class="bos">Eğitim bitince en yüksek skorlu nöbet epokları ve en güçlü yanlış alarm burada görünür.</p></div>
+        </div>
+        <div class="kart"><h3>Kanal dikkati <small>(öz-dikkat havuzlama ağırlıkları)</small></h3><div class="grafik"><canvas id="g-dikkat"></canvas></div></div>
+      </div>
+
+      <div class="kart"><h3>Günlük</h3><pre id="gunluk"></pre></div>
+    </div>
+  </section>
+
+  <!-- ===================== GÖRÜNTÜ İŞLEME ===================== -->
+  <section id="s-goruntu" class="sekme">
+    <div class="kart">
+      <div class="kart-baslik">
+        <h2>EEG sinyalinden görüntüye: işleme hattı</h2>
+        <div class="satir-kontrol">
+          <select id="g-hasta"></select>
+          <select id="g-tip"><option value="iktal">Nöbet epoğu</option><option value="nonik">İnteriktal epok</option></select>
+          <button id="g-sonraki" class="dugme">Başka örnek</button>
+        </div>
+      </div>
+      <p class="not" id="g-bilgi"></p>
+      <div class="hat">
+        <figure class="adim genis-adim"><figcaption><b>1</b> Ham EEG – 18 bipolar kanal, 4 sn (µV)</figcaption><canvas id="c-eeg" width="900" height="360"></canvas></figure>
+        <figure class="adim"><figcaption><b>2</b> STFT log-spektrogram (dB) · <span id="g-kanal"></span></figcaption><img id="i-stft" alt="STFT spektrogramı"><div class="eksen"><span>yatay: zaman 0 → 4 sn</span><span>dikey: 1 Hz (alt) → 40 Hz (üst)</span></div></figure>
+        <figure class="adim"><figcaption><b>3</b> Hasta-içi kontrast normalizasyonu (robust z)</figcaption><img id="i-norm" alt="Normalize spektrogram"><div class="eksen"><span>mavi: hastanın tabanının altında</span><span>turuncu: üstünde</span></div></figure>
+        <figure class="adim"><figcaption><b>4</b> Veri artırma (SpecAugment maskeleri)</figcaption><img id="i-art" alt="Artırılmış görüntü"><div class="eksen"><span>yalnızca eğitimde</span></div></figure>
+        <figure class="adim genis-adim"><figcaption><b>5</b> CNN girdisi: 18 kanallı görüntü tensörü (18 × 40 × 13)</figcaption><img id="i-montaj" alt="18 kanal montajı"></figure>
+      </div>
+      <ol class="aciklama">
+        <li><b>Filtreleme:</b> 0,5–40 Hz Butterworth band-geçiren filtre (şebeke gürültüsü ve kayma giderilir).</li>
+        <li><b>STFT:</b> 1 sn Hann penceresi, 0,25 sn adım → 1 Hz × 0,25 sn çözünürlüklü zaman-frekans görüntüsü.</li>
+        <li><b>Log dönüşüm:</b> 10·log₁₀(güç) ile dinamik aralık sıkıştırılır (görüntüde kontrast artar).</li>
+        <li><b>Normalizasyon:</b> her hasta/kanal/frekans satırı medyan ve IQR ile ölçeklenir, ±5'te kırpılır (etiket kullanılmaz).</li>
+        <li><b>Artırma:</b> frekans/zaman maskeleri, zaman kaydırma, kanal düşürme ve gürültü → aşırı öğrenme azalır.</li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- ===================== VERİ SETİ ===================== -->
+  <section id="s-veri" class="sekme">
+    <div class="kpi-satir" id="veri-kpi"></div>
+    <div class="izgara-2">
+      <div class="kart"><h3>Hastalar <small>(CHB-MIT, PhysioNet)</small></h3><table class="tablo" id="t-hastalar"></table></div>
+      <div class="kart"><h3>Hasta başına nöbet sayısı ve kayıt süresi</h3><div class="grafik uzun"><canvas id="g-hastalar"></canvas></div></div>
+    </div>
+  </section>
+
+  <!-- ===================== LOPO SONUÇLARI ===================== -->
+  <section id="s-sonuc" class="sekme">
+    <div class="kart">
+      <h2>Hasta-dışarıda-bırak (LOPO) sonuçları <small>– her hasta bir kez test hastası</small></h2>
+      <p class="not" id="sonuc-not">Sonuçlar yükleniyor…</p>
+      <div class="tablo-kap"><table class="tablo" id="t-sonuc"></table></div>
+    </div>
+    <div class="izgara-2">
+      <div class="kart"><h3>Hasta bazında AUC <small>(Friedman testi)</small></h3><div class="grafik uzun"><canvas id="g-hasta-auc"></canvas></div></div>
+      <div class="kart"><h3>ROC eğrileri</h3><img class="sekil" id="i-roc" alt="Görülmemiş hastalarda ROC eğrileri" hidden></div>
+    </div>
+  </section>
+</main>
+
+<footer id="altbilgi"></footer>
+<script src="/static/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,25 @@
+{
+ "n_epok": 44822,
+ "n_iktal": 1058,
+ "spektro_boyut": [
+  44822,
+  18,
+  40,
+  13
+ ],
+ "ham_boyut": [
+  44822,
+  18,
+  512
+ ],
+ "stft": {
+  "pencere_sn": 1.0,
+  "adim_sn": 0.25,
+  "frek_hz": [
+   1,
+   40
+  ]
+ },
+ "ham_fs": 128,
+ "sure_sn": 165.0
+}
